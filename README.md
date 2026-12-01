@@ -131,9 +131,6 @@ python experiments.py            # takes about 8 minutes on 2 cores
 
 Options: `--person-y`, `--spawn`, `--no-person`, `--blind`, `--live`, `--no-video`, `--tag`. I used Python 3.12 with NumPy and Matplotlib. The code is at the top level, the upstream DWA file is in `third_party/`, and outputs go to `results/` and `screenshots/`.
 
-## What I'd do next
-
-The biggest gap is that the robot can't tell the person is moving. I'd estimate their velocity from consecutive scans and predict where they'll be inside DWA's simulated paths. After that, I'd add LiDAR occupancy mapping with the PythonRobotics module, add D* Lite for replanning, and move the whole thing to ROS 2 and Nav2 with a Gazebo warehouse.
 
 ## Credits
 
