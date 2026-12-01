@@ -1,0 +1,12 @@
+{
+  "goal_completion": "3/3",
+  "success": false,
+  "nav_time_s": 106.8,
+  "path_length_m": 36.16,
+  "collisions": 1,
+  "safety_stops": 46,
+  "dwa_replans": 1068,
+  "min_person_clearance_m": -0.27,
+  "mean_dwa_ms": 19.4,
+  "mean_scan_ms": 0.13
+}
