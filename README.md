@@ -2,8 +2,6 @@
 
 This is a small simulation of a delivery robot driving around a warehouse. It scans its surroundings with a simulated LiDAR, plans a route with A*, steers with the Dynamic Window Approach (DWA), and has to avoid a person who walks into its aisle while it's working.
 
-I built it to learn how the pieces of a mobile robot fit together, since I hadn't done robotics before. It's all in Python, with no ROS and no real hardware.
-
 One thing to be clear about up front: the DWA controller is not mine. It comes from [PythonRobotics](https://github.com/AtsushiSakai/PythonRobotics) by Atsushi Sakai (MIT licence), and I include that one file unchanged in `third_party/`. Everything else here is my own work: the warehouse, the LiDAR, the robot model, the A* planner, the code that feeds LiDAR readings into DWA, the metrics and the experiments. See [NOTICE.md](NOTICE.md).
 
 ![start](screenshots/demo_1_start.png)
@@ -103,12 +101,6 @@ Some things to keep in mind when reading this:
 | Person in lane y = 2.5, appearing at 10 s or 12 s (2 of the 9 tuned runs) | The robot freezes (46 safety stops) and the person walks into it, giving 1 collision. See `screenshots/failure_case_3_closest_approach.png`. |
 | Held-out lane y = 2.4 | The robot didn't finish leg 1 within the 70 s limit. There were no collisions and no safety stops. I haven't worked out why. |
 | The root cause | DWA treats every LiDAR point as standing still. It has no idea the person is moving, so it only reacts once safe paths have already run out. |
-
-## What I didn't do
-
-- I didn't use the `lidar_to_grid_map` module from PythonRobotics. The A* grid is built once from the known shelf layout. The robot doesn't build a map from its scans, and it doesn't localize. It's given its true position.
-- There's no D* Lite and no global replanning when the robot is blocked. In this project "replanning" means DWA's re-plan every 0.1 s (counted as `dwa_replans`), plus the safety stops.
-- No ROS 2, no Gazebo, no real robot, no multiple robots, no SLAM, and no study of how sensor noise affects things.
 
 ## Running it
 
